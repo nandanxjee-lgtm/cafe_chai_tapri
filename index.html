@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chai Tapri – Ranchi's Favourite Tapri</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:    #FDF6EC;
+      --chai:     #C17B3E;
+      --dark:     #2B1A0E;
+      --warm:     #7C4A1E;
+      --accent:   #E8A045;
+      --green:    #4A7C59;
+      --light:    #F5E8D0;
+      --fog:      rgba(193,123,62,0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 48px;
+      background: rgba(253,246,236,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(193,123,62,0.18);
+    }
+    .nav-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      color: var(--chai);
+      letter-spacing: 1px;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark);
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--chai); }
+
+    /* HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 48px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 70% 40%, rgba(193,123,62,0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(74,124,89,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-text { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--chai);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--chai);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--warm);
+      line-height: 1.7;
+      max-width: 420px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--chai);
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--warm); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--chai);
+      border: 1.5px solid var(--chai);
+      padding: 14px 32px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: var(--chai); color: #fff; }
+
+    /* Hero visual side */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 520px;
+    }
+    .hero-card {
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      transition: transform 0.2s ease;
+      will-change: transform;
+      background: var(--dark);
+      border-radius: 24px;
+      width: 320px;
+      height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(43,26,14,0.35);
+    }
+    
+    .hero-card-steam {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+    }
+    .steam-line {
+      width: 3px;
+      height: 40px;
+      background: linear-gradient(to top, rgba(255,255,255,0.3), transparent);
+      border-radius: 4px;
+      animation: steam 2.2s ease-in-out infinite;
+    }
+    .steam-line:nth-child(2) { animation-delay: 0.4s; height: 28px; }
+    .steam-line:nth-child(3) { animation-delay: 0.8s; }
+    @keyframes steam {
+      0%,100% { transform: scaleY(1) translateY(0); opacity: 0.6; }
+      50%       { transform: scaleY(1.3) translateY(-8px); opacity: 0.3; }
+    }
+    .hero-card h3 {
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .hero-card p { color: rgba(255,255,255,0.6); font-size: 0.82rem; line-height: 1.6; }
+    .rating-badge {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      background: var(--accent);
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 50%;
+      width: 54px;
+      height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .rating-badge span { font-size: 0.5rem; font-weight: 400; }
+
+    /* Floating chips */
+    .float-chip {
+      position: absolute;
+      background: #fff;
+      border-radius: 40px;
+      padding: 10px 18px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--dark);
+      box-shadow: 0 8px 24px rgba(43,26,14,0.12);
+      white-space: nowrap;
+    }
+    .chip-1 { top: 60px; right: 20px; animation: float 3.5s ease-in-out infinite; }
+    .chip-2 { top: 180px; left: 0px; animation: float 4s ease-in-out infinite 0.8s; }
+    .chip-3 { bottom: 90px; right: 10px; animation: float 3s ease-in-out infinite 1.4s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: var(--dark);
+      padding: 40px 48px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+    
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .stat-label { color: rgba(255,255,255,0.55); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 96px 48px; }
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--chai);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+    .section-title em { font-style: italic; color: var(--chai); }
+    .section-sub { color: var(--warm); font-size: 1rem; line-height: 1.7; max-width: 520px; font-weight: 300; }
+
+    /* ── ABOUT ── */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+      height: 480px;
+    }
+    .about-img-box {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--chai) 0%, var(--dark) 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img-box::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .about-sticker {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--accent);
+      border-radius: 16px;
+      padding: 20px 24px;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(43,26,14,0.2);
+    }
+    .about-sticker strong { display: block; font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--dark); }
+    .about-sticker span { font-size: 0.72rem; color: var(--warm); font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; }
+
+    
+    .about-features { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .feature-card {
+      background: var(--light);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .feature-icon { font-size: 1.5rem; margin-bottom: 8px; }
+    .feature-title { font-weight: 600; font-size: 0.9rem; color: var(--dark); margin-bottom: 4px; }
+    .feature-desc { font-size: 0.78rem; color: var(--warm); line-height: 1.5; }
+
+    /* ── MENU ── */
+    .menu-section { background: var(--dark); color: #fff; }
+    .menu-section .section-title { color: #fff; }
+    .menu-section .section-sub { color: rgba(255,255,255,0.5); }
+    .menu-section .section-tag { color: var(--accent); }
+    .menu-header { margin-bottom: 56px; }
+
+    .menu-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .tab-btn {
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 9px 20px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover, .tab-btn.active {
+      background: var(--chai);
+      color: #fff;
+      border-color: var(--chai);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .menu-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 20px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .menu-item:hover { background: rgba(193,123,62,0.15); transform: translateY(-3px); }
+    .menu-item-name { font-size: 0.9rem; font-weight: 500; color: #fff; margin-bottom: 6px; }
+    .menu-item-price { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--accent); font-weight: 700; }
+
+    /* ── CATEGORIES GRID ── */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 56px;
+    }
+    .cat-card {
+      background: var(--light);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: default;
+    }
+    .cat-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(43,26,14,0.14); }
+    .cat-emoji { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+    .cat-name { font-weight: 600; font-size: 0.9rem; color: var(--dark); }
+
+    /* ── REVIEWS ── */
+    
+    .reviews-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+    }
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--light);
+      padding: 24px 32px;
+      border-radius: 16px;
+    }
+    .big-rating {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--chai);
+      line-height: 1;
+    }
+    .stars-row { color: var(--accent); font-size: 1.2rem; letter-spacing: 3px; }
+    .review-count { font-size: 0.8rem; color: var(--warm); margin-top: 4px; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(43,26,14,0.07);
+      transition: transform 0.25s;
+    }
+    .review-card:hover { transform: translateY(-4px); }
+    .review-stars { color: var(--accent); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 12px; }
+    .review-text { font-size: 0.88rem; color: #555; line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .reviewer-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--chai);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem;
+    }
+    .reviewer-name { font-weight: 600; font-size: 0.85rem; color: var(--dark); }
+    .reviewer-meta { font-size: 0.72rem; color: #aaa; }
+
+    /* ── HOURS & INFO ── */
+    .info-section {
+      background: var(--light);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .info-pane { padding: 80px 60px; }
+    .info-pane:first-child {
+      border-right: 1px solid rgba(193,123,62,0.2);
+    }
+    .info-item { display: flex; gap: 16px; margin-bottom: 28px; align-items: flex-start; }
+    .info-icon {
+      width: 44px; height: 44px;
+      background: var(--chai);
+      color: #fff;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .info-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--warm); margin-bottom: 4px; }
+    .info-value { font-size: 0.95rem; color: var(--dark); font-weight: 500; line-height: 1.5; }
+    .hours-row { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid rgba(193,123,62,0.15); }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { font-size: 0.85rem; color: var(--warm); }
+    .hours-time { font-weight: 500; font-size: 0.85rem; color: var(--dark); }
+    .hours-open { color: var(--green); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      padding: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+    .footer-links { display: flex; gap: 24px; list-style: none; }
+    .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-copy { font-size: 0.75rem; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--chai) 0%, var(--warm) 100%);
+      padding: 80px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '☕ ☕ ☕ ☕ ☕ ☕';
+      position: absolute;
+      font-size: 5rem;
+      opacity: 0.06;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      letter-spacing: 24px;
+    }
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .cta-banner p { color: rgba(255,255,255,0.75); max-width: 500px; margin: 0 auto 36px; font-size: 1rem; line-height: 1.7; }
+    .cta-banner .btn-primary { background: #fff; color: var(--chai); }
+    .cta-banner .btn-primary:hover { background: var(--cream); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+      .hero-visual {
+        display: flex;
+        height: auto;
+        margin-top: 30px;
+      }
+      .hero-card {
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      transition: transform 0.2s ease;
+      will-change: transform;
+        width: 100%;
+        max-width: 280px;
+        height: 320px;
+        margin: 0 auto;
+      }
+      .about { grid-template-columns: 1fr; gap: 40px; }
+      .about-image-wrap { height: 280px; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .reviews-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .stats-strip { grid-template-columns: repeat(2,1fr); }
+      .info-section { grid-template-columns: 1fr; }
+      .info-pane:first-child { border-right: none; border-bottom: 1px solid rgba(193,123,62,0.2); }
+      section { padding: 64px 24px; }
+      footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+      .cta-banner { padding: 60px 24px; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up:nth-child(1) { animation-delay: 0.1s; }
+    .fade-up:nth-child(2) { animation-delay: 0.25s; }
+    .fade-up:nth-child(3) { animation-delay: 0.4s; }
+    .fade-up:nth-child(4) { animation-delay: 0.55s; }
+  
+.order-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 40px;
+}
+.order-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 36px;
+  text-decoration: none;
+  color: var(--dark);
+  box-shadow: 0 10px 30px rgba(43,26,14,0.08);
+  transition: all 0.3s ease;
+  display: block;
+}
+.order-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(43,26,14,0.15);
+}
+.order-logo {
+  width: 80px;
+  margin-bottom: 16px;
+}
+.order-btn {
+  display: inline-block;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+}
+@media (max-width: 768px) {
+  .order-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Chai Tapri ☕</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-eyebrow fade-up">Ranchi's Favourite Tapri</span>
+    <h1 class="fade-up">Where Every Sip Feels Like <em>Home.</em></h1>
+    <p class="hero-sub fade-up">From the soul-warming Tapri Special Chai to sizzling Korean Noodles — Chai Tapri is your go-to neighbourhood café in the heart of Ranchi.</p>
+    <div class="hero-actions fade-up">
+      <a href="https://www.instagram.com/cafechaitapri" target="_blank" class="btn-outline">📸 Instagram</a>
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <a href="#visit" class="btn-outline">Find Us</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+  <img src="https://i.ibb.co/ccGnSVp1/Screenshot-20260417-083409.jpg"
+       style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.25;">
+      <div class="hero-card-steam">
+        <div class="steam-line"></div>
+        <div class="steam-line"></div>
+        <div class="steam-line"></div>
+      </div>
+      <div class="rating-badge">4.4<span>★</span></div>
+      <h3>Tapri Special Chai</h3>
+      <p>A perfect blend of spices brewed to warm your soul, every time.</p>
+    </div>
+    <div class="float-chip chip-1">🧋 Milkshakes from ₹70</div>
+    <div class="float-chip chip-2">🍕 Pizzas from ₹249</div>
+    <div class="float-chip chip-3">⭐ 131 Reviews on Google</div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">4.4</div>
+    <div class="stat-label">Google Rating</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">131+</div>
+    <div class="stat-label">Happy Reviews</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">50+</div>
+    <div class="stat-label">Menu Items</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">12h</div>
+    <div class="stat-label">Open Daily</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="padding: 96px 48px;">
+  <div class="about">
+    <div class="about-image-wrap">
+      <div class="about-img-box">
+  <img src="https://i.ibb.co/F43T1SJZ/Screenshot-20260417-083312.jpg"
+       style="width:100%; height:100%; object-fit:cover; border-radius:20px;">
+</div>
+      <div class="about-sticker">
+        <strong>₹10</strong>
+        <span>Kullhad Chai starts at</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-tag">Our Story</p>
+      <h2 class="section-title">More Than Just a Café — It's a <em>Feeling.</em></h2>
+      <p class="section-sub">Nestled in the vibrant lanes of Namkum, Ranchi, Chai Tapri was born from a simple love for great chai and good company. We serve everything from a humble Kullhad Chai to loaded Korean Noodles — all under one roof with warm vibes.</p>
+      <div class="about-features">
+        <div class="feature-card">
+          <div class="feature-icon">🍵</div>
+          <div class="feature-title">Signature Chai</div>
+          <div class="feature-desc">Hand-crafted tapri-style chai in authentic kullhad cups.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌏</div>
+          <div class="feature-title">Global Flavours</div>
+          <div class="feature-desc">From momos to Korean noodles, pasta and pizza.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💚</div>
+          <div class="feature-title">Veg & Non-Veg</div>
+          <div class="feature-desc">Extensive options for every palate and preference.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <div class="feature-title">Pocket Friendly</div>
+          <div class="feature-desc">Great food and drinks at genuinely affordable prices.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU CATEGORIES -->
+<section style="padding: 0 48px 80px; background: var(--cream);">
+  <div style="text-align: center; margin-bottom: 16px;">
+    <p class="section-tag" style="display: inline-block;">What We Serve</p>
+  </div>
+  <h2 class="section-title" style="text-align: center;">Something for <em>Everyone</em></h2>
+  <div class="categories-grid">
+    <div class="cat-card"><span class="cat-emoji">🍵</span><div class="cat-name">Chai & Coffee</div></div>
+    <div class="cat-card"><span class="cat-emoji">🧋</span><div class="cat-name">Milkshakes</div></div>
+    <div class="cat-card"><span class="cat-emoji">🍹</span><div class="cat-name">Mocktails</div></div>
+    <div class="cat-card"><span class="cat-emoji">🍕</span><div class="cat-name">Continental</div></div>
+    <div class="cat-card"><span class="cat-emoji">🥪</span><div class="cat-name">Sandwiches</div></div>
+    <div class="cat-card"><span class="cat-emoji">🥟</span><div class="cat-name">Momos</div></div>
+    <div class="cat-card"><span class="cat-emoji">🍜</span><div class="cat-name">Noodles & Rice</div></div>
+    <div class="cat-card"><span class="cat-emoji">🍛</span><div class="cat-name">Indian Curries</div></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section" style="padding: 96px 48px;">
+  <div class="menu-header">
+    <p class="section-tag">Our Menu</p>
+    <h2 class="section-title">Handpicked <em>Favourites</em></h2>
+    <p class="section-sub">A peek into our crowd-loved items. Visit us to explore the full menu!</p>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="showMenu('chai', this)">🍵 Chai & Coffee</button>
+    <button class="tab-btn" onclick="showMenu('shakes', this)">🧋 Milkshakes</button>
+    <button class="tab-btn" onclick="showMenu('mocktails', this)">🍹 Mocktails</button>
+    <button class="tab-btn" onclick="showMenu('continental', this)">🍕 Continental</button>
+    <button class="tab-btn" onclick="showMenu('snacks', this)">🍟 Snacks</button>
+  </div>
+
+  <div id="menu-chai" class="menu-grid">
+    <div class="menu-item"><div class="menu-item-name">Tapri Special Chai</div><div class="menu-item-price">₹40</div></div>
+    <div class="menu-item"><div class="menu-item-name">Kullhad Chai (Small)</div><div class="menu-item-price">₹10</div></div>
+    <div class="menu-item"><div class="menu-item-name">Kullhad Chai (Big)</div><div class="menu-item-price">₹25</div></div>
+    <div class="menu-item"><div class="menu-item-name">Masala Chai</div><div class="menu-item-price">₹20</div></div>
+    <div class="menu-item"><div class="menu-item-name">Lemon Honey Ginger Chai</div><div class="menu-item-price">₹40</div></div>
+    <div class="menu-item"><div class="menu-item-name">Chocolate Chai</div><div class="menu-item-price">₹40</div></div>
+    <div class="menu-item"><div class="menu-item-name">Irish Coffee</div><div class="menu-item-price">₹80</div></div>
+    <div class="menu-item"><div class="menu-item-name">Hazelnut Coffee</div><div class="menu-item-price">₹80</div></div>
+    <div class="menu-item"><div class="menu-item-name">Kullhad Coffee</div><div class="menu-item-price">₹45</div></div>
+    <div class="menu-item"><div class="menu-item-name">Hot Chocolate</div><div class="menu-item-price">₹80</div></div>
+    <div class="menu-item"><div class="menu-item-name">Mango Lassi</div><div class="menu-item-price">₹70</div></div>
+    <div class="menu-item"><div class="menu-item-name">Strawberry Smoothie</div><div class="menu-item-price">₹140</div></div>
+  </div>
+
+  <div id="menu-shakes" class="menu-grid" style="display:none;">
+    <div class="menu-item"><div class="menu-item-name">Cold Coffee With Ice Cream</div><div class="menu-item-price">₹130</div></div>
+    <div class="menu-item"><div class="menu-item-name">KitKat Shake</div><div class="menu-item-price">₹120</div></div>
+    <div class="menu-item"><div class="menu-item-name">Nutella Shake</div><div class="menu-item-price">₹130</div></div>
+    <div class="menu-item"><div class="menu-item-name">Belgium Dark Chocolate</div><div class="menu-item-price">₹120</div></div>
+    <div class="menu-item"><div class="menu-item-name">Mango Mastani</div><div class="menu-item-price">₹130</div></div>
+    <div class="menu-item"><div class="menu-item-name">Oreo Shake</div><div class="menu-item-price">₹110</div></div>
+    <div class="menu-item"><div class="menu-item-name">Strawberry Shake</div><div class="menu-item-price">₹110</div></div>
+    <div class="menu-item"><div class="menu-item-name">Vanilla Shake</div><div class="menu-item-price">₹70</div></div>
+    <div class="menu-item"><div class="menu-item-name">Mango Shake</div><div class="menu-item-price">₹90</div></div>
+    <div class="menu-item"><div class="menu-item-name">Butter Scotch</div><div class="menu-item-price">₹90</div></div>
+    <div class="menu-item"><div class="menu-item-name">Green Apple Shake</div><div class="menu-item-price">₹130</div></div>
+    <div class="menu-item"><div class="menu-item-name">Pineapple Shake</div><div class="menu-item-price">₹90</div></div>
+  </div>
+
+  <div id="menu-mocktails" class="menu-grid" style="display:none;">
+    <div class="menu-item"><div class="menu-item-name">Virgin Mojito</div><div class="menu-item-price">₹90</div></div>
+    <div class="menu-item"><div class="menu-item-name">Blue Lagoon</div><div class="menu-item-price">₹90</div></div>
+    <div class="menu-item"><div class="menu-item-name">Shirley Temple</div><div class="menu-item-price">₹120</div></div>
+    <div class="menu-item"><div class="menu-item-name">Spicy Guava</div><div class="menu-item-price">₹130</div></div>
+    <div class="menu-item"><div class="menu-item-name">Virgin Pina Colada</div><div class="menu-item-price">₹110</div></div>
+    <div class="menu-item"><div class="menu-item-name">Summer Sunrise</div><div class="menu-item-price">₹130</div></div>
+    <div class="menu-item"><div class="menu-item-name">Sparkling Peach</div><div class="menu-item-price">₹130</div></div>
+    <div class="menu-item"><div class="menu-item-name">Cucumber Mint Cooler</div><div class="menu-item-price">₹119</div></div>
+    <div class="menu-item"><div class="menu-item-name">Peach Iced Tea</div><div class="menu-item-price">₹90</div></div>
+    <div class="menu-item"><div class="menu-item-name">Energy Drink</div><div class="menu-item-price">₹110</div></div>
+    <div class="menu-item"><div class="menu-item-name">Lemon Iced Tea</div><div class="menu-item-price">₹80</div></div>
+    <div class="menu-item"><div class="menu-item-name">Khatta Kala</div><div class="menu-item-price">₹90</div></div>
+  </div>
+
+  <div id="menu-continental" class="menu-grid" style="display:none;">
+    <div class="menu-item"><div class="menu-item-name">Tapri Special Veg Pizza</div><div class="menu-item-price">₹349</div></div>
+    <div class="menu-item"><div class="menu-item-name">Tapri Special Non-Veg Pizza</div><div class="menu-item-price">₹369</div></div>
+    <div class="menu-item"><div class="menu-item-name">Double Cheese Pizza</div><div class="menu-item-price">₹339</div></div>
+    <div class="menu-item"><div class="menu-item-name">Margarita Pizza</div><div class="menu-item-price">₹309</div></div>
+    <div class="menu-item"><div class="menu-item-name">Chicken Cheese Burger</div><div class="menu-item-price">₹109</div></div>
+    <div class="menu-item"><div class="menu-item-name">Paneer Tikka</div><div class="menu-item-price">₹299</div></div>
+    <div class="menu-item"><div class="menu-item-name">Double Cheese Burger</div><div class="menu-item-price">₹109</div></div>
+    <div class="menu-item"><div class="menu-item-name">Egg Cheese Burger</div><div class="menu-item-price">₹89</div></div>
+    <div class="menu-item"><div class="menu-item-name">Veg Burger</div><div class="menu-item-price">₹59</div></div>
+    <div class="menu-item"><div class="menu-item-name">Tikki Burger</div><div class="menu-item-price">₹49</div></div>
+    <div class="menu-item"><div class="menu-item-name">Barbecue Chicken Pizza</div><div class="menu-item-price">₹309</div></div>
+    <div class="menu-item"><div class="menu-item-name">Veg Mexican Pizza</div><div class="menu-item-price">₹299</div></div>
+  </div>
+
+  <div id="menu-snacks" class="menu-grid" style="display:none;">
+    <div class="menu-item"><div class="menu-item-name">Three Layer Sandwich</div><div class="menu-item-price">₹149</div></div>
+    <div class="menu-item"><div class="menu-item-name">Cheese Garlic Sticks</div><div class="menu-item-price">₹119</div></div>
+    <div class="menu-item"><div class="menu-item-name">Masala Fries</div><div class="menu-item-price">₹109</div></div>
+    <div class="menu-item"><div class="menu-item-name">Plain Fries</div><div class="menu-item-price">₹99</div></div>
+    <div class="menu-item"><div class="menu-item-name">Cheese Bread Omelette</div><div class="menu-item-price">₹99</div></div>
+    <div class="menu-item"><div class="menu-item-name">Paneer Chilli Sandwich</div><div class="menu-item-price">₹119</div></div>
+    <div class="menu-item"><div class="menu-item-name">Mushroom Cheese Sandwich</div><div class="menu-item-price">₹119</div></div>
+    <div class="menu-item"><div class="menu-item-name">Chicken Sandwich</div><div class="menu-item-price">₹99</div></div>
+    <div class="menu-item"><div class="menu-item-name">Garlic Cheese Toast</div><div class="menu-item-price">₹109</div></div>
+    <div class="menu-item"><div class="menu-item-name">Omelette (2 Pc)</div><div class="menu-item-price">₹49</div></div>
+    <div class="menu-item"><div class="menu-item-name">Veg Cheese Sandwich</div><div class="menu-item-price">₹99</div></div>
+    <div class="menu-item"><div class="menu-item-name">Bread Omelette</div><div class="menu-item-price">₹69</div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="padding: 96px 48px;">
+  <div class="reviews-header">
+    <div>
+      <p class="section-tag">What People Say</p>
+      <h2 class="section-title">Loved by <em>Ranchi</em></h2>
+    </div>
+    <div class="rating-summary">
+      <div class="big-rating">4.4</div>
+      <div>
+        <div class="stars-row">★★★★☆</div>
+        <div class="review-count">Based on 131 Google reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Amazing tapri vibes! The Kullhad Chai is something else — feels like back in the day. Affordable, tasty, and the staff are really friendly. Highly recommend!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">R</div>
+        <div>
+          <div class="reviewer-name">Rahul M.</div>
+          <div class="reviewer-meta">Local Guide · Google Review</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Best burger I've had in Ranchi at this price. Came for chai, ended up ordering a full meal. The Korean Noodles are a must-try. Great ambience for an evening hangout."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">P</div>
+        <div>
+          <div class="reviewer-name">Priya S.</div>
+          <div class="reviewer-meta">Google Review</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"Pocket-friendly prices and a wide menu. The momos and fried rice were delicious. This place has become my regular evening spot near Namkum. Love the vibe here!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">A</div>
+        <div>
+          <div class="reviewer-name">Amit K.</div>
+          <div class="reviewer-meta">Local Guide · Google Review</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section style="padding: 80px 48px; background: var(--cream); text-align:center;">
+  <p class="section-tag">Order Online</p>
+  <h2 class="section-title">Get Your Chai <em>Delivered</em></h2>
+
+  <div class="order-grid">
+    <a href="https://www.swiggy.com/menu/1144265?source=sharing" target="_blank" class="order-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Swiggy_logo.png" class="order-logo">
+      <h3>Order on Swiggy</h3>
+      <p>Fast delivery at your doorstep</p>
+      <span class="order-btn" style="background:#FC8019;">Order Now</span>
+    </a>
+
+    <a href="https://zomato.onelink.me/xqzv/zi0rveb4" target="_blank" class="order-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Zomato_logo.png" class="order-logo">
+      <h3>Order on Zomato</h3>
+      <p>Explore full menu & offers</p>
+      <span class="order-btn" style="background:#E23744;">Order Now</span>
+    </a>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>Come for Chai. Stay for Everything Else.</h2>
+  <p>Open every day, 10 AM to 10 PM. Whether it's a quick chai break or a full dinner — we've got you covered.</p>
+  <a href="tel:9525172020" class="btn-primary">📞 Call & Reserve: 9525172020</a>
+</div>
+
+<!-- INFO SECTION -->
+<section id="visit" class="info-section">
+  <div class="info-pane">
+    <p class="section-tag">Find Us</p>
+    <h2 class="section-title" style="font-size: 2rem; margin-bottom: 36px;">Visit <em>Chai Tapri</em></h2>
+    <div class="info-item">
+      <div class="info-icon">📍</div>
+      <div>
+        <div class="info-label">Address</div>
+        <div class="info-value">Aarohi Heights, Chutia - Namkum Rd,<br>near LA Garden School, Ketari Bagan,<br>Lower Chutia, Namkum, Ranchi,<br>Jharkhand 834001</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📞</div>
+      <div>
+        <div class="info-label">Phone</div>
+        <div class="info-value"><a href="tel:9525172020" style="color: var(--chai); text-decoration: none;">+91 95251 72020</a></div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">⭐</div>
+      <div>
+        <div class="info-label">Google Rating</div>
+        <div class="info-value">4.4 / 5.0 &nbsp;·&nbsp; 131 Reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="info-pane">
+    <p class="section-tag">Opening Hours</p>
+    <h2 class="section-title" style="font-size: 2rem; margin-bottom: 36px;">We're <em>Open</em> for You</h2>
+    <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time hours-open">10:00 AM – 10:00 PM</span></div>
+    <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time hours-open">10:00 AM – 10:00 PM</span></div>
+    <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time hours-open">10:00 AM – 10:00 PM</span></div>
+    <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time hours-open">10:00 AM – 10:00 PM</span></div>
+    <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time hours-open">10:00 AM – 10:00 PM</span></div>
+    <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time hours-open">10:00 AM – 10:00 PM</span></div>
+    <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time hours-open">10:00 AM – 10:00 PM ✦ Special Menu</span></div>
+    <div style="margin-top: 28px; padding: 18px 20px; background: rgba(193,123,62,0.12); border-radius: 10px; border-left: 3px solid var(--chai);">
+      <div style="font-size: 0.82rem; color: var(--warm); line-height: 1.6;">
+        🌟 <strong>Sunday Special</strong> menu available every week! Ask our staff for the day's special dishes.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Chai Tapri ☕</div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 Chai Tapri, Ranchi. All rights reserved.</div>
+</footer>
+
+<script>
+  function showMenu(cat, btn) {
+    const ids = ['chai','shakes','mocktails','continental','snacks'];
+    ids.forEach(id => {
+      document.getElementById('menu-' + id).style.display = id === cat ? 'grid' : 'none';
+    });
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Scroll-triggered fade-up for cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.cat-card, .review-card, .feature-card, .menu-item, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+<a href="https://wa.me/919525172020" target="_blank" class="whatsapp-btn">
+  💬 Order on WhatsApp
+</a>
+
+<style>
+.whatsapp-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+
+.order-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 40px;
+}
+.order-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 36px;
+  text-decoration: none;
+  color: var(--dark);
+  box-shadow: 0 10px 30px rgba(43,26,14,0.08);
+  transition: all 0.3s ease;
+  display: block;
+}
+.order-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(43,26,14,0.15);
+}
+.order-logo {
+  width: 80px;
+  margin-bottom: 16px;
+}
+.order-btn {
+  display: inline-block;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+}
+@media (max-width: 768px) {
+  .order-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const card = document.querySelector(".hero-card");
+  if (!card) return;
+
+  card.addEventListener("mousemove", (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = -(y - centerY) / 25;
+    const rotateY = (x - centerX) / 25;
+    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "rotateX(0deg) rotateY(0deg)";
+  });
+});
+</script>
+
+</body>
+</html>
